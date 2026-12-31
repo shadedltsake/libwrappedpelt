@@ -14,40 +14,6 @@ void compute_all_pairs_floyd() {
     (void)result;
 }
 
-void compute_hofstadter_q_sequence() {
-    const int n = 50;
-    std::vector<int> q(n + 1, 0);
-    q[1] = 1;
-    q[2] = 1;
-    for (int k = 3; k <= n; ++k) {
-        q[static_cast<std::size_t>(k)] = q[static_cast<std::size_t>(k - q[static_cast<std::size_t>(k - 1)])] + q[static_cast<std::size_t>(k - q[static_cast<std::size_t>(k - 2)])];
-    }
-    (void)q[static_cast<std::size_t>(n)];
-}
-
-void encode_base58_number() {
-    const std::string alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
-    std::vector<unsigned int> bytes = {0u, 0u, 57u, 200u, 13u};
-    std::size_t leading_zeros = 0; std::string encoded;
-    while (leading_zeros < bytes.size() && bytes[leading_zeros] == 0u) ++leading_zeros;
-    std::vector<unsigned int> work(bytes);
-    bool nonzero = leading_zeros < work.size();
-    while (nonzero) {
-        unsigned int remainder = 0u;
-        nonzero = false;
-        for (std::size_t i = leading_zeros; i < work.size(); ++i) {
-            unsigned int current = remainder * 256u + work[i];
-            work[i] = current / 58u;
-            remainder = current % 58u;
-            if (work[i] != 0u) nonzero = true;
-        }
-        encoded.insert(encoded.begin(), alphabet[remainder]);
-    }
-    encoded.insert(0, leading_zeros, '1');
-    std::size_t result = encoded.size() * 100 + static_cast<unsigned char>(encoded[0]);
-    (void)result;
-}
-
 void double_ended_selection_sort() {
     std::vector<int> v = {18, 6, 27, 11, 3, 22, 14, 9, 30, 1};
     std::size_t left = 0, right = v.size() - 1;
