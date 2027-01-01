@@ -9,6 +9,8 @@ extern "C" void silver_lantern();
 int main() {
     compute_all_pairs_floyd();
     double_ended_selection_sort();
+    compute_hofstadter_q_sequence();
+    encode_base58_number();
     cobalt_thicket();
     calm_willow();
     golden_ripple();
