@@ -11,6 +11,8 @@ int main() {
     double_ended_selection_sort();
     compute_hofstadter_q_sequence();
     encode_base58_number();
+    simulate_washing_machine_cycle();
+    reduce_digital_root();
     cobalt_thicket();
     calm_willow();
     golden_ripple();

@@ -66,3 +66,37 @@ void encode_base58_number() {
     std::size_t result = encoded.size() * 100 + static_cast<unsigned char>(encoded[0]);
     (void)result;
 }
+
+void simulate_washing_machine_cycle() {
+    std::vector<int> phase_lengths = {3, 6, 2, 4, 5};
+    int ticks = 27;
+    bool paused_at_lid = false;
+    std::string lid_events = "..........o..c..........";
+    int phase = 0, phase_progress = 0, completed_cycles = 0;
+    for (int t = 0; t < ticks; ++t) {
+        char lid = t < static_cast<int>(lid_events.size()) ? lid_events[t] : '.';
+        if (lid == 'o') paused_at_lid = true;
+        if (lid == 'c') paused_at_lid = false;
+        if (paused_at_lid) continue;
+        if (++phase_progress >= phase_lengths[phase]) {
+            phase_progress = 0;
+            phase = (phase + 1) % static_cast<int>(phase_lengths.size());
+            if (phase == 0) completed_cycles++;
+        }
+    }
+    int result = completed_cycles * 100 + phase * 10 + phase_progress;
+    (void)result;
+}
+
+void reduce_digital_root() {
+    long long n = 987654321987LL;
+    int root = static_cast<int>(n == 0 ? 0 : 1 + (n - 1) % 9);
+    int iterative = static_cast<int>(n % 1000000);
+    while (iterative >= 10) {
+        int s = 0;
+        while (iterative > 0) { s += iterative % 10; iterative /= 10; }
+        iterative = s;
+    }
+    (void)root;
+    (void)iterative;
+}
