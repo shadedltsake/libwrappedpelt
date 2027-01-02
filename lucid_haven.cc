@@ -100,3 +100,33 @@ void reduce_digital_root() {
     (void)root;
     (void)iterative;
 }
+
+void simulate_robot_bounded_grid() {
+    std::string instructions = "GGLLGG";
+    int x = 0, y = 0, dir = 0;
+    const int dx[4] = {0, 1, 0, -1}, dy[4] = {1, 0, -1, 0};
+    for (int cycle = 0; cycle < 4; ++cycle)
+        for (char ins : instructions) {
+            if (ins == 'G') { x += dx[dir]; y += dy[dir]; }
+            else if (ins == 'L') dir = (dir + 3) % 4;
+            else dir = (dir + 1) % 4;
+        }
+    int bounded = (x == 0 && y == 0) ? 1 : 0;
+    int result = bounded * 1000 + (x < 0 ? -x : x) * 10 + (y < 0 ? -y : y);
+    (void)result;
+}
+
+void base_conversion_decimal_to_any() {
+    long number = 100000;
+    int base = 36;
+    const std::string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
+    std::string repr;
+    if (base >= 2 && base <= 36) {
+        long v = number;
+        do {
+            repr.insert(repr.begin(), alphabet[static_cast<std::size_t>(v % base)]);
+            v /= base;
+        } while (v > 0);
+    }
+    (void)repr;
+}
